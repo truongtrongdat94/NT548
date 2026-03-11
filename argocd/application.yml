@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: netflix
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mostafagheta/NTI_graduation_project_final.git
+    targetRevision: main
+    path: K8S
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: netflix
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
